@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1,user-scalable=no"
+    />
+    <title>Ant Farm of Madness · Civilizations</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/node_modules/lucide/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <canvas aria-label="Village view"></canvas>
+    <div id="labels"></div>
+    <div id="journey" class="tag" hidden></div>
+    <header>
+      <button id="town" class="panel">
+        <span id="logo"></span>
+        <div>
+          <strong id="name"></strong
+          ><small
+            ><i data-lucide="users-round"></i><span id="pop"></span> <b></b
+            ><i data-lucide="activity"></i><span id="tension"></span
+          ></small>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </button>
+      <section id="time" class="panel">
+        <div id="sun"><i data-lucide="sun"></i></div>
+        <div><strong id="day"></strong><small id="clock"></small></div>
+        <b></b>
+        <div id="speeds"></div>
+      </section>
+      <nav>
+        <button
+          id="council"
+          class="panel round"
+          title="Town hall"
+          aria-label="Town hall"
+        >
+          <i data-lucide="landmark"></i>
+        </button>
+        <button
+          id="reels"
+          class="panel round"
+          title="Cinematic replays"
+          aria-label="Cinematic replays"
+        >
+          <i data-lucide="clapperboard"></i>
+        </button>
+        <button id="sound" class="panel round" title="Toggle sound"></button
+        ><button id="settings" class="panel round" title="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </nav>
+    </header>
+    <section class="panel" id="feed">
+      <button id="toggle">
+        <i data-lucide="book-open"></i>Story feed<span class="live">● LIVE</span
+        ><i data-lucide="chevron-down"></i>
+      </button>
+      <button id="latest" hidden>Back to latest</button>
+      <div id="events" aria-label="Newest stories first"></div>
+      <button id="listen" title="Village conversations (G)">
+        <i data-lucide="messages-square"></i> Overheard <span id="news"></span
+        ><i data-lucide="chevron-right"></i>
+      </button>
+      <div id="radio" hidden>
+        <div class="radiohead">
+          <button id="stories" title="Back to stories">
+            <i data-lucide="arrow-left"></i></button
+          >Overheard<button id="hideRadio" title="Close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="tabs">
+          <button id="chatTab">Conversations</button
+          ><button id="gossipTab">Rumors</button>
+        </div>
+        <div id="stream"></div>
+      </div>
+    </section>
+    <section id="dock" class="panel">
+      <strong><i data-lucide="sparkles"></i>God powers</strong>
+      <div id="powers"></div>
+    </section>
+    <aside>
+      <button class="panel" id="atlas" title="Civilizations (C)"><i data-lucide="castle"></i><span>Civilizations</span></button>
+      <button id="district" class="panel" title="Town growth and projects (B)">
+        <i data-lucide="map"></i><span>Town map</span>
+      </button>
+      <div class="panel" id="zoom">
+        <button title="Whole valley (0)" id="valley"><i data-lucide="maximize"></i></button>
+        <button title="Zoom in (+)" id="plus"><i data-lucide="plus"></i></button
+        ><button title="Reset camera" id="center">
+          <i data-lucide="scan"></i></button
+        ><button title="Zoom out (−)" id="minus">
+          <i data-lucide="minus"></i>
+        </button>
+      </div>
+      <button id="director" class="panel">
+        <i data-lucide="video"></i>Director<span></span>
+      </button>
+    </aside>
+    <button id="speech" class="panel" hidden></button>
+    <section id="cinema" hidden>
+      <div class="matte">
+        <strong>● &nbsp; REPLAY</strong
+        ><button id="return">Back to live <i data-lucide="x"></i></button>
+      </div>
+      <div id="subtitles"></div>
+      <div class="matte transport">
+        <button id="rewatch" title="Restart replay">
+          <i data-lucide="rotate-ccw"></i></button
+        ><button id="playclip" aria-label="Play or pause replay"></button
+        ><input
+          type="range"
+          id="scrub"
+          min="0"
+          max="1000"
+          value="0"
+          aria-label="Replay timeline"
+        /><button id="rate">1×</button
+        ><button id="moreclips" title="Highlight reel">
+          <i data-lucide="clapperboard"></i>
+        </button>
+      </div>
+    </section>
+    <div id="toast" hidden></div>
+    <div id="detail" class="panel" hidden></div>
+    <dialog class="panel">
+      <div id="modal"></div>
+      <button id="close" title="Close"><i data-lucide="x"></i></button>
+    </dialog>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
