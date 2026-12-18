@@ -90,9 +90,18 @@ test('Legacy tick activates the regional layer only after initialization', () =>
 })
 test('Unadorned AI plans influence a founded town without inventing a direct order', () => {
   const w = world()
-  advance(w, 80)
+  // Route length and meal times vary. Exercise both sides of the hunger guard.
+  for (let second = 0; second < 120 && !w.realm.towns.some((t) => t.founded !== null); second++)
+    advance(w, 1)
   const t = w.realm.towns.find((t) => t.founded !== null)
+  assert(t)
   const plans = parseTurn(t.patron + '|P0 T1 S1 F|How many loaves?|One very large one.', 8)
+  t.hunger = 1
+  const original = t.policy
+  installTurn(w, plans, snapshot(w))
+  assert.equal(t.policy, original)
+  assert.equal(w.realm.signals, 0)
+  t.hunger = 0
   installTurn(w, plans, snapshot(w))
   assert.equal(t.policy, 2)
   assert.equal(w.realm.orders, 0)
